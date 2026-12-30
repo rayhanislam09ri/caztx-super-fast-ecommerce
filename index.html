@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaztX Super Fast E-Commerce — Laravel-style Shop, POS, Vendor & Reseller System</title>
+<meta name="description" content="Super fast e-commerce website: single/multi vendor, reseller, POS, landing page, fraud check, courier API, bKash payment, invoice, bulk SMS and SEO. Offer ৳1,999 by CaztX.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}body{background:#f6f7fb;color:#14142b}
+header{position:sticky;top:0;background:#111128;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ff7a18}nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:600}
+.btn{background:#ff7a18;color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(120deg,#111128,#3b1d8f 55%,#ff7a18);color:#fff;padding:64px 5%}
+.hero h1{font-size:clamp(32px,6vw,58px);max-width:760px}.hero p{margin:16px 0 24px;max-width:640px;line-height:1.6}
+section{padding:44px 5%}h2{font-size:30px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 28px #0001}.card img{width:100%;height:170px;object-fit:cover;border-radius:12px}
+.price{color:#e85d04;font-size:22px;font-weight:900}.old{text-decoration:line-through;color:#888}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.feat div{background:#fff;padding:16px;border-radius:14px}
+.offer{background:#fff3e6;border:2px dashed #ff7a18;border-radius:20px;padding:28px;text-align:center}
+#cartBox{position:fixed;right:16px;bottom:16px;background:#111128;color:#fff;padding:14px 18px;border-radius:16px;z-index:10}
+#chat{position:fixed;left:16px;bottom:16px;z-index:10}.panel{display:none;background:#fff;width:300px;border-radius:16px;box-shadow:0 12px 40px #0003;padding:14px;margin-bottom:8px}
+footer{background:#111128;color:#fff;padding:34px 5%}@media(max-width:700px){nav{display:none}}
+</style></head><body>
+<header><div class="logo">Cazt<span>X</span> Shop</div><nav><a href="#shop">Shop</a><a href="#features">Features</a><a href="#offer">৳1,999 Offer</a><a href="#track">Track</a><a href="admin.html">Admin</a></nav>
+<button class="btn" onclick="checkout()">Cart (<span id="cc">0</span>)</button></header>
+
+<div class="hero"><h1>Super Fast E-Commerce Website for Your Business</h1>
+<p>Single / Multi Vendor, Reseller System, POS, Landing Page, Fraud Check, Courier API, bKash Payment, Invoice, Bulk SMS — everything in one powerful dashboard.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+<button class="btn" style="background:#fff;color:#111" onclick="document.getElementById('offer').scrollIntoView()">Get Website ৳1,999</button></div>
+
+<section id="shop"><h2>🛍️ Shop — Flash Sale</h2>
+<input id="q" placeholder="Search product..." oninput="render()">
+<select id="cat" onchange="render()"><option value="">All Category</option><option>Fashion</option><option>Electronics</option><option>Digital</option></select>
+<div class="grid" id="grid"></div></section>
+
+<section id="features"><h2>✅ Core Features + More</h2><div class="feat" id="feat"></div></section>
+
+<section id="offer"><div class="offer"><h2>🔥 মাত্র ১,৯৯৯ টাকায় সুপার ফাস্ট ই-কমার্স ওয়েবসাইট 🔥</h2>
+<p>সীমিত সময়ের অফার। নিজের ব্যবসার জন্য আজই অর্ডার করুন।</p><br>
+<input id="oname" placeholder="Your name"><input id="ophone" placeholder="Mobile / WhatsApp number">
+<button class="btn" onclick="orderSite()">Order Website — ৳1,999</button>
+<p style="margin-top:10px">WhatsApp: <a href="https://wa.me/8801309827709">01309827709</a></p></div></section>
+
+<section id="track"><h2>📦 Order Tracking</h2><input id="tid" placeholder="Order ID (e.g. CZX1001)"><button class="btn" onclick="track()">Track</button><p id="tout" style="margin-top:12px"></p></section>
+
+<section><h2>🤝 Vendor & Reseller</h2><div class="grid">
+<div class="card"><h3>Become a Vendor</h3><input placeholder="Shop name"><input placeholder="Mobile"><button class="btn" onclick="alert('Vendor application submitted! Admin will approve.')">Apply</button></div>
+<div class="card"><h3>Reseller Commission</h3><input id="sell" type="number" placeholder="Sell price ৳" oninput="calc()"><p id="comm">Commission (15%): ৳0</p></div>
+<div class="card"><h3>Landing Page</h3><p>One-product landing page with easy checkout, advance payment & fraud check.</p><br><button class="btn" onclick="add(0)">Order Featured Product</button></div>
+</div></section>
+
+<footer><b>CaztX</b> — Full Stack Web Developer & AI Engineer<br>WhatsApp 01309827709 · Savar, Dhaka · Cash on Delivery available</footer>
+<div id="cartBox">Total: ৳<span id="total">0</span></div>
+<div id="chat"><div class="panel" id="cp"><b>CaztX AI Assistant</b><p id="ca">Hello! Ask about price, delivery or website offer.</p><input id="cq" placeholder="Type..."><button class="btn" onclick="chat()">Send</button></div><button class="btn" onclick="cp.style.display=cp.style.display=='block'?'none':'block'">💬 AI Assistant</button></div>
+
+<script>
+const P=[
+{n:"Premium Silk Saree",c:"Fashion",p:1450,o:1900,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"},
+{n:"Wireless Earbuds Pro",c:"Electronics",p:1290,o:1800,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"},
+{n:"Smart Watch Series 9",c:"Electronics",p:2450,o:3200,img:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600"},
+{n:"Digital Marketing Course",c:"Digital",p:999,o:2500,img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"},
+{n:"Men Premium Panjabi",c:"Fashion",p:1150,o:1600,img:"https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600"},
+{n:"Bluetooth Speaker",c:"Electronics",p:1650,o:2200,img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"}];
+const F=["Single / Multi Vendor","Reseller System","Landing Page System","POS — Point of Sale","Easy Checkout","Physical + Digital Product","Product Video & Image Gallery","Variable Product (Size/Color)","Part Payment / Advance","Easy Order Management","User Role & Access","Customer Invoice","Incomplete / Lost Order Recovery","Bulk SMS API","Income & Expense Account","Supplier Management","Google Tag Manager","Fraud Checking System","Facebook Pixel","Local Courier API","User Friendly Dashboard","bKash / UddoktaPay Gateway","Multi Shipping Charge","100% SEO Friendly","Coupon & Flash Sale","Wishlist & Reviews","Order Tracking","Stock & Low-stock Alert","AI Chat Assistant","WhatsApp Order Button"];
+let cart=[];
+function render(){grid.innerHTML=P.filter(x=>(!cat.value||x.c==cat.value)&&x.n.toLowerCase().includes(q.value.toLowerCase())).map((x,i)=>`<div class="card"><img src="${x.img}"><h3>${x.n}</h3><p>${x.c} · ⭐⭐⭐⭐⭐</p><p class="price">৳${x.p} <span class="old">৳${x.o}</span></p><select><option>Size: M</option><option>Size: L</option><option>Size: XL</option></select><button class="btn" onclick="add(${P.indexOf(x)})">Add to Cart</button></div>`).join("")}
+function add(i){cart.push(P[i]);cc.textContent=cart.length;total.textContent=cart.reduce((a,b)=>a+b.p,0);alert(P[i].n+" added to cart")}
+function checkout(){if(!cart.length)return alert("Cart empty");let t=cart.reduce((a,b)=>a+b.p,0),ship=120,coupon=Math.round(t*.1);
+let id="CZX"+Math.floor(1000+Math.random()*9000);localStorage.setItem("order_"+id,JSON.stringify({t:t-coupon+ship,status:"Pending"}));
+alert(`Order ${id} placed!\nSubtotal ৳${t} - Coupon CAZTX10 ৳${coupon} + Shipping ৳${ship} = ৳${t-coupon+ship}\nCash on Delivery / bKash advance available. Invoice sent.`);cart=[];cc.textContent=0;total.textContent=0}
+function track(){let o=JSON.parse(localStorage.getItem("order_"+tid.value.trim())||"null");tout.textContent=o?`Order ${tid.value}: ${o.status} · Total ৳${o.t} · Pending → Confirmed → Shipped → Delivered`:"Demo order CZX1001: Confirmed · Shipped soon"}
+function orderSite(){if(!oname.value||!ophone.value)return alert("Name + mobile din");alert("Dhonnobad "+oname.value+"! Website order received. WhatsApp 01309827709 theke confirm kora hobe.")}
+function calc(){comm.textContent="Commission (15%): ৳"+Math.round((+sell.value||0)*.15)}
+function chat(){let s=cq.value.toLowerCase();ca.textContent=s.includes("price")||s.includes("dam")?"Website offer matro ৳1,999. Product price shop-e deya ache.":s.includes("deliver")?"Cash on Delivery, sara deshe courier. Check kore nite parben.":"WhatsApp 01309827709-e message korun, ba shop theke order korun."}
+feat.innerHTML=F.map(f=>`<div>✅ ${f}</div>`).join("");render();
+</script></body></html>

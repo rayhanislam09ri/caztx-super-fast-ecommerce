@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaztX E-Commerce Admin Panel</title><style>*{box-sizing:border-box;font-family:system-ui}body{background:#f2f3fa;margin:0}header{background:#111128;color:#fff;padding:16px 5%}section{padding:22px 5%}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 22px #0001}.big{font-size:30px;font-weight:900;color:#e85d04}button{background:#ff7a18;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;margin:3px}input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0}table{width:100%;background:#fff;border-radius:14px;padding:10px}</style></head>
+<body><header><h2>CaztX Admin Panel</h2><p>Demo password: admin123 · <a style="color:#ffb26b" href="index.html">← Back to Shop</a></p></header>
+<section id="login"><div class="card" style="max-width:420px"><h3>Admin Login</h3><input id="pw" type="password" placeholder="Password"><button onclick="login()">Login</button></div></section>
+<section id="panel" style="display:none">
+<div class="grid">
+<div class="card">Total Orders<div class="big" id="s1">128</div></div><div class="card">Today Sale<div class="big">৳18,450</div></div>
+<div class="card">Pending<div class="big" id="s2">14</div></div><div class="card">Incomplete Orders<div class="big">6</div><button onclick="alert('Recovery SMS sent to 6 customers')">Send Recovery SMS</button></div>
+<div class="card">Income / Expense<div class="big">৳2.4L / ৳86k</div></div><div class="card">Fraud Check<div class="big">Low Risk</div><input placeholder="Customer mobile"><button onclick="alert('Fraud score: 12/100 — Safe to deliver')">Check</button></div>
+</div><br>
+<div class="card"><h3>Orders</h3><table id="ot"><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr>
+<tr><td>CZX1001</td><td>Rahim</td><td>৳1,820</td><td class="st">Pending</td><td><button onclick="setSt(this,'Confirmed')">Confirm</button><button onclick="setSt(this,'Shipped')">Ship</button><button onclick="alert('Invoice downloaded')">Invoice</button></td></tr>
+<tr><td>CZX1002</td><td>Karim</td><td>৳2,595</td><td class="st">Confirmed</td><td><button onclick="setSt(this,'Delivered')">Deliver</button><button onclick="alert('Sent to courier API')">Courier</button></td></tr></table></div><br>
+<div class="grid">
+<div class="card"><h3>POS Sale</h3><input id="posp" placeholder="Product"><input id="posa" type="number" placeholder="Amount ৳"><button onclick="alert('POS sale done: ৳'+posa.value+' · Receipt printed')">Complete Sale</button></div>
+<div class="card"><h3>Add Product</h3><input placeholder="Product name"><input placeholder="Price ৳"><select><option>Physical</option><option>Digital</option><option>Variable</option></select><button onclick="alert('Product added to shop')">Add</button></div>
+<div class="card"><h3>Bulk SMS</h3><input placeholder="Message"><button onclick="alert('SMS queued via API')">Send SMS</button></div>
+<div class="card"><h3>Settings</h3><input placeholder="Facebook Pixel ID"><input placeholder="Google Tag Manager ID"><input placeholder="bKash / Courier / SMS API key"><button onclick="alert('Settings saved')">Save</button></div>
+<div class="card"><h3>Vendor / Reseller / Supplier</h3><p>Vendor: 12 · Reseller: 48 · Supplier: 7</p><button onclick="alert('Approve list opened')">Approve</button></div>
+<div class="card"><h3>User Roles</h3><p>Admin · Manager · Vendor · Reseller · Customer</p><button onclick="alert('Role access saved')">Manage Access</button></div>
+</div></section>
+<script>function login(){if(pw.value=="admin123"){loginEl=document.getElementById('login');loginEl.style.display='none';panel.style.display='block'}else alert('Wrong password — demo: admin123')}
+function setSt(b,s){b.closest('tr').querySelector('.st').textContent=s;alert('Order '+s)}</script></body></html>
